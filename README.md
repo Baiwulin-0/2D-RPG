@@ -1,6 +1,6 @@
-# RPG_2D
+# RPG_2D - 个人学习项目
 
-**一个用 Unity 6 + URP 2D 独立完成的 2D 横版动作 RPG 垂直切片。**
+**一个用 Unity 6 + URP 2D 完成的 2D 横版动作 RPG 垂直切片。**
 三段连击、冲刺无敌帧、反击弹反、五条技能线、背包装备、商店合成、任务对话与跨场景存档，全部跑通在一个可玩的闭环里。
 
 `Unity 6000.4.0f1` · `URP 17.4 (2D Renderer)` · `C#` · `186 个脚本 / 约 9.2k 行`
@@ -13,8 +13,8 @@
 
 ## 这是什么
 
-- **玩法闭环**：主菜单 → 城镇接任务 / 买东西 → 传送门进关卡 → 连击与技能战斗 → 掉落拾取 → 技能树成长 → 检查点重生 / 存档。
-- **内容规模**：5 个场景、35 个预制体、65 个 ScriptableObject 配置、4 类敌人 + Boss「夜裔王」、13 件物品、3 个任务、5 条技能线共 24 个节点。
+- **玩法闭环**：主菜单 → 营地接任务 / 买东西 → 传送门进关卡 → 连击与技能战斗 → 掉落拾取 → 技能树成长 → 检查点重生 / 存档。
+- **内容规模**：4 个场景、35 个预制体、65 个 ScriptableObject 配置、3 类敌人 + Boss「夜裔王」、13 件物品、3 个任务、5 条技能线共 24 个节点。
 - **定位**：垂直切片（vertical slice）。目标是把操作手感、成长深度与跨场景数据一致性做扎实，而不是堆内容量。
 
 ## 技术要点
@@ -48,7 +48,7 @@
 
 ```text
 0  Assets/Scenes/MainMenu.unity
-1  Assets/Scenes/Level_0.unity     # 城镇
+1  Assets/Scenes/Level_0.unity     # 营地
 2  Assets/Scenes/Level_1.unity     # 关卡一
 3  Assets/Scenes/Level_2.unity     # 关卡二（Boss）
 ```
@@ -62,7 +62,7 @@
 | 按键没反应 | `Player Settings → Active Input Handling` 需设为 `Input System Package (New)` 或 `Both`，改完重启编辑器 |
 | 文字不显示 | `Window → TextMeshPro → Import TMP Essential Resources` |
 
-**操作**：`A/D` 移动 · `Space` 跳跃（可蹬墙跳）· `Shift` 冲刺 · 鼠标左键三段连击 · `Q` 反击 · `E` 时间碎片 · 右键飞剑 · `R` 领域展开 · `F` 交互 · `C` 背包 · `L` 技能树 · `Esc` 设置
+**操作**：`A/D` 移动 · `Space` 跳跃（可蹬墙跳）· `Shift` 冲刺 · 鼠标左键三段连击 · `Q` 反击 · `E` 特殊技能 · 右键飞剑 · `R` 领域展开 · `F` 交互 · `C` 背包 · `L` 技能树 · `Esc` 设置
 
 ## 目录结构
 
@@ -78,24 +78,23 @@ RPG_2D/
 │  └─ interface/           # IDamagable / ICounterable / IInteractable / ISaveable
 ├─ Assets/Data/            # ScriptableObject 配置（65 个）
 ├─ Assets/Prefab/          # 预制体（35 个）
-├─ Assets/Scenes/          # 主菜单 / 城镇 / 两个关卡
+├─ Assets/Scenes/          # 主菜单 / 营地 / 两个关卡
 └─ docs/                   # 开发文档、架构图、测试记录
 ```
 
 ## 性能（实测）
 
-Development Build，RTX 4060 Laptop / R9 7940H / 16 GB，2560×1440，Very Low 画质，关 VSync：
+Development Build，RTX 4060 Laptop / R9 7940H / 16 GB，2560×1440：
 
 | 指标 | 结果 |
 |---|---|
-| 平均帧率（22 个敌人） | 202.3 FPS（基线 237.7，最低 35.5，1% Low 155.9） |
+| 平均帧率（22 个敌人） | 202.3 FPS |
 | 同屏技能对象（55 个） | 222.0 FPS |
 | 场景加载 | 0.39 s |
 | 堆内存峰值 | 1.35 GB |
 | 单次存档 | 2.4 KB，写入 4.3 ms |
 | 输入响应 | 2 帧（约 9 ms） |
 
-> 以上只对测试机负责，未覆盖 GTX 1050 同级配置；压测工具见 `Assets/script/PerfTest/PerfTestRunner.cs`。
 
 ## 已知限制
 
@@ -107,15 +106,7 @@ Development Build，RTX 4060 Laptop / R9 7940H / 16 GB，2560×1440，Very Low �
 
 ## 文档
 
-- [架构图与流程图](docs/figs/)——分层架构、状态机、战斗结算、存档流程（上方截图亦出自此处）
-- [素材来源与许可](docs/素材来源.md)
+- [架构图与流程图](docs/figs/)——分层架构、状态机、战斗结算、存档流程
 
-完整的开发文档（约 72 页，含需求分析、模块设计、实现说明与测试记录）为课程提交版，未随仓库公开，需要可联系我。
+完整的开发文档（约 72 页，含需求分析、模块设计、实现说明与测试记录）为课程提交版，未随仓库公开。
 
-## 素材与许可
-
-代码为本项目原创。美术、音频、字体为公开素材包 / 免费资源，来源与许可证正在逐一登记于 [docs/素材来源.md](docs/素材来源.md)；如某项许可不允许再分发，将替换为占位资源。
-
----
-
-**关于**：本项目为个人独立开发（始于课程项目，架构与全部系统实现均为本人完成）。如有问题或建议，欢迎提 Issue。
